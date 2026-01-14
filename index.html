@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Lernzettel – PBM, PGM, PPM, SVG</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    margin: 30px;
+}
+
+h1 {
+    color: #2c3e50;
+}
+
+.box {
+    background: white;
+    border-left: 6px solid #4a90e2;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+button {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button:hover {
+    background: #357ab8;
+}
+
+.details {
+    display: none;
+    margin-top: 15px;
+}
+
+.good {
+    color: #2ecc71;
+}
+
+.bad {
+    color: #e74c3c;
+}
+
+.quiz {
+    background: #fff7e6;
+    padding: 20px;
+    border-radius: 6px;
+}
+
+.result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Lernzettel: Bildformate</h1>
+
+<!-- PBM -->
+<div class="box">
+<h2>PBM – Portable Bitmap</h2>
+<button onclick="toggle('pbm')">Anzeigen</button>
+<div class="details" id="pbm">
+
+<p><strong>PBM</strong> ist ein sehr einfaches Bildformat für Schwarz-Weiß-Bilder.</p>
+
+<h3>Wie funktioniert PBM?</h3>
+<ul>
+    <li>Nur zwei Werte: <strong>0</strong> und <strong>1</strong></li>
+    <li>0 = weiß, 1 = schwarz</li>
+    <li>ASCII = normales Textformat</li>
+</ul>
+
+<h3>Beispiel</h3>
+<pre>
+P1
+3 3
+0 1 0
+1 0 1
+0 1 0
+</pre>
+
+<h3 class="good">Vorteile</h3>
+<ul>
+    <li>Sehr leicht zu verstehen</li>
+    <li>Gut zum Lernen</li>
+    <li>Einfach zu programmieren</li>
+</ul>
+
+<h3 class="bad">Nachteile</h3>
+<ul>
+    <li>Nur Schwarz und Weiß</li>
+    <li>Sieht nicht realistisch aus</li>
+    <li>Große Dateien</li>
+</ul>
+
+</div>
+</div>
+
+<!-- PGM -->
+<div class="box">
+<h2>PGM – Portable Graymap</h2>
+<button onclick="toggle('pgm')">Anzeigen</button>
+<div class="details" id="pgm">
+
+<p><strong>PGM</strong> speichert Bilder in Graustufen.</p>
+
+<h3>Wie funktioniert PGM?</h3>
+<ul>
+    <li>Zahlen von 0 bis 255</li>
+    <li>0 = schwarz</li>
+    <li>255 = weiß</li>
+</ul>
+
+<h3>Beispiel</h3>
+<pre>
+P2
+3 2
+255
+0 128 255
+255 128 0
+</pre>
+
+<h3 class="good">Vorteile</h3>
+<ul>
+    <li>Mehr Details als PBM</li>
+    <li>Einfach aufgebaut</li>
+    <li>Gut für Bildanalyse</li>
+</ul>
+
+<h3 class="bad">Nachteile</h3>
+<ul>
+    <li>Keine Farben</li>
+    <li>Dateien können groß werden</li>
+</ul>
+
+</div>
+</div>
+
+<!-- PPM -->
+<div class="box">
+<h2>PPM – Portable Pixmap</h2>
+<button onclick="toggle('ppm')">Anzeigen</button>
+<div class="details" id="ppm">
+
+<p><strong>PPM</strong> speichert Farbbilder.</p>
+
+<h3>Wie funktioniert PPM?</h3>
+<ul>
+    <li>Jede Farbe hat drei Zahlen</li>
+    <li>Rot, Grün und Blau</li>
+</ul>
+
+<h3>Beispiel</h3>
+<pre>
+P3
+2 2
+255
+255 0 0   0 255 0
+0 0 255   255 255 0
+</pre>
+
+<h3 class="good">Vorteile</h3>
+<ul>
+    <li>Farben möglich</li>
+    <li>Sehr leicht zu verstehen</li>
+    <li>Gut für den Unterricht</li>
+</ul>
+
+<h3 class="bad">Nachteile</h3>
+<ul>
+    <li>Sehr große Dateien</li>
+    <li>Im Alltag kaum benutzt</li>
+</ul>
+
+</div>
+</div>
+
+<!-- SVG -->
+<div class="box">
+<h2>SVG – Scalable Vector Graphics</h2>
+<button onclick="toggle('svg')">Anzeigen</button>
+<div class="details" id="svg">
+
+<p><strong>SVG</strong> ist kein Pixelbild. Es besteht aus Formen.</p>
+
+<h3>Wichtige Formen</h3>
+
+<p><strong>Rechteck</strong></p>
+<pre>
+&lt;rect x="10" y="10" width="80" height="40" /&gt;
+</pre>
+
+<p><strong>Kreis</strong></p>
+<pre>
+&lt;circle cx="50" cy="50" r="30" /&gt;
+</pre>
+
+<p><strong>Linie</strong></p>
+<pre>
+&lt;line x1="0" y1="0" x2="100" y2="50" /&gt;
+</pre>
+
+<p><strong>Vieleck</strong></p>
+<pre>
+&lt;polygon points="50,0 100,100 0,100" /&gt;
+</pre>
+
+<p><strong>Pfad (beliebige Form)</strong></p>
+<pre>
+&lt;path d="M10 10 L90 10 L50 90 Z" /&gt;
+</pre>
+
+<h3 class="good">Vorteile</h3>
+<ul>
+    <li>Beliebig groß ohne Qualitätsverlust</li>
+    <li>Kleine Dateien</li>
+    <li>Perfekt für Logos</li>
+</ul>
+
+<h3 class="bad">Nachteile</h3>
+<ul>
+    <li>Schlecht für Fotos</li>
+    <li>Etwas schwieriger zu schreiben</li>
+</ul>
+
+</div>
+</div>
+
+<!-- QUIZ -->
+<div class="quiz">
+<h2>Quiz (wie in der Arbeit)</h2>
+
+<p>1) Welches Format hat nur Schwarz und Weiß?</p>
+<select id="q1">
+    <option value="">-- wählen --</option>
+    <option>PBM</option>
+    <option>PGM</option>
+    <option>SVG</option>
+</select>
+
+<p>2) Welches Format nutzt Graustufen?</p>
+<select id="q2">
+    <option value="">-- wählen --</option>
+    <option>PGM</option>
+    <option>PPM</option>
+    <option>PBM</option>
+</select>
+
+<p>3) Welches Format kann man ohne Qualitätsverlust vergrößern?</p>
+<select id="q3">
+    <option value="">-- wählen --</option>
+    <option>SVG</option>
+    <option>PPM</option>
+    <option>PGM</option>
+</select>
+
+<br><br>
+<button onclick="checkQuiz()">Auswerten</button>
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function toggle(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function checkQuiz() {
+    let p = 0;
+    if (q1.value === "PBM") p++;
+    if (q2.value === "PGM") p++;
+    if (q3.value === "SVG") p++;
+
+    document.getElementById("result").textContent =
+        "Du hast " + p + " von 3 Punkten.";
+}
+</script>
+
+</body>
+</html>
